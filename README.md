@@ -133,10 +133,17 @@ node index.js
 | `!intervalo 30 [texto]` | Envia de 30 em 30 minutos, indefinidamente |
 | `!pausar` | Pausa todos os agendamentos |
 | `!retomar` | Retoma todos os agendamentos |
-| `!cancelar [id]` | Cancela um agendamento específico ou todos |
+| `!cancelar <id>` | Cancela o agendamento com esse ID (sem ID não apaga nada) |
+| `!cancelar tudo confirmar` | Apaga todos os agendamentos, incluindo os de clientes (`!cancelar tudo` só avisa) |
 | `!historico` | Mostra os últimos envios com grupos atingidos e erros |
+| `!avisofim on/off` | Aviso ao cliente pagante 2 dias antes e no fim do plano, com renovação por Pix (ligado por omissão) |
+| `!relatorioauto on/off` | Relatório diário aos clientes: grupos, horas e falhas (desligado por omissão; o cliente desliga com `!relatorio off`) |
+
+| `!saude` | Semáforo do número (só no privado): envios e falhas das últimas 24 h, disjuntor, grupos sem permissão ou de onde o bot saiu, e o que fazer |
 
 > Para media: faz **reply** à imagem/vídeo/documento antes de usar o comando.
+>
+> **Variações do texto:** escreve `{Oi|Olá|E aí}` no anúncio (ou na legenda) e cada envio sai com uma das opções. Ao criar, o bot mostra até 3 exemplos. Chavetas sem `|` não são tocadas, e os anúncios criados antes desta versão saem como estavam.
 
 ---
 
