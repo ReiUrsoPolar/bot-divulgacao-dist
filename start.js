@@ -23,7 +23,9 @@ import { tmpdir } from 'node:os'
 import { createHash } from 'node:crypto'
 
 const DIST_REPO   = 'ReiUrsoPolar/bot-divulgacao-dist'
-const DIST_BRANCH = 'main'
+// POLAR_CANAL=beta recebe as versões antes de toda a gente; sem isso, main.
+export const canalDist = (env) => (env?.POLAR_CANAL === 'beta' ? 'beta' : 'main')
+const DIST_BRANCH = canalDist(process.env)
 
 const C = {
   ciano: '\x1b[1;36m', verde: '\x1b[1;32m', amarelo: '\x1b[1;33m',
@@ -87,7 +89,8 @@ function autoAtualizar() {
       log(C.amarelo, '  ↻  Remote corrigido para o repositório público.')
     }
     const antes = saida('git', ['rev-parse', 'HEAD'])
-    correr('git', ['fetch', '--quiet', 'origin', DIST_BRANCH], { stdio: 'ignore' })
+    // Com o refspec por extenso: um clone só do main não criava o origin/beta.
+    correr('git', ['fetch', '--quiet', 'origin', `+refs/heads/${DIST_BRANCH}:refs/remotes/origin/${DIST_BRANCH}`], { stdio: 'ignore' })
     const depois = saida('git', ['rev-parse', `origin/${DIST_BRANCH}`])
     if (!depois) { log(C.vermelho, '  ✗  Não consegui contactar o GitHub (sem rede?).'); return false }
     if (antes === depois) { log(C.verde, `  ✓  Já estás na versão mais recente. (${depois.slice(0, 7)})`); return false }
